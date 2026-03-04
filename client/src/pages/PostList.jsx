@@ -28,7 +28,12 @@ export default function PostList() {
   const handleDelete = async (id) => {
     // eslint-disable-next-line no-alert
     if (!window.confirm('确定删除这篇文章吗？')) return;
-    await deletePost({ id });
+    const { error } = await deletePost({ id });
+    if (error) {
+      // eslint-disable-next-line no-alert
+      window.alert(`删除失败：${error.message}`);
+      return;
+    }
     // 删除后强制从网络重新获取列表（跳过 urql 缓存）
     reexecuteQuery({ requestPolicy: 'network-only' });
   };
