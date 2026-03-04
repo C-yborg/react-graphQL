@@ -1,9 +1,10 @@
 import { Routes, Route } from 'react-router-dom';
+import PostList from './pages/PostList';
 
 export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<div>首页（待实现）</div>} />
+      <Route path="/" element={<PostList />} />
     </Routes>
   );
 }
