@@ -1,9 +1,10 @@
 {
   "name": "react-graphql-blog",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "server": "node server/index.js",
-    "client": "cd client && npm run dev",
+    "client": "npm run dev --prefix client",
     "dev": "concurrently \"npm run server\" \"npm run client\""
   },
   "devDependencies": {
