@@ -34,6 +34,7 @@ export default function PostDetail() {
   if (!data?.post) return <p>文章不存在</p>;
 
   const { post } = data;
+  const comments = post.comments ?? [];
 
   return (
     <div>
@@ -42,10 +43,10 @@ export default function PostDetail() {
       <p>作者：{post.author} · {post.createdAt}</p>
       <p>{post.content}</p>
 
-      <h2>评论（{post.comments.length}）</h2>
-      {post.comments.length === 0 && <p>暂无评论</p>}
+      <h2>评论（{comments.length}）</h2>
+      {comments.length === 0 && <p>暂无评论</p>}
       <ul>
-        {post.comments.map((c) => (
+        {comments.map((c) => (
           <li key={c.id}>
             <strong>{c.author}：</strong>{c.text}
           </li>
