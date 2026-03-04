@@ -28,7 +28,7 @@ export default function PostList() {
         <button>+ 新建文章</button>
       </Link>
       <ul>
-        {data.posts.map((post) => (
+        {(data?.posts ?? []).map((post) => (
           <li key={post.id}>
             <Link to={`/post/${post.id}`}>
               <h2>{post.title}</h2>
